@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D365 Field Editor — Feedback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f4f7fa; --bg2: #ffffff; --bg3: #f0f4f8; --border: #d0d7de;
+      --accent: #0077B6; --accent-glow: rgba(0,119,182,0.08);
+      --success: #1a7f37; --danger: #cf222e;
+      --text: #1f2328; --text2: #57606a; --text3: #8c959f;
+      --mono: 'IBM Plex Mono', monospace; --sans: 'IBM Plex Sans', sans-serif;
+    }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 32px 32px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 8px 32px rgba(31,35,40,0.10);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .logo-title { font-weight: 600; font-size: 15px; }
+    .logo-sub { font-size: 11px; color: var(--text3); font-family: var(--mono); margin-top: 2px; }
+    h1 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .subtitle { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 24px; }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 10px;
+    }
+    .reason-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+    .reason-btn {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text2);
+      font-family: var(--sans);
+      font-size: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.4;
+    }
+    .reason-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .reason-btn.selected { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .textarea-label { font-size: 12px; color: var(--text2); margin-bottom: 7px; }
+    textarea {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 12px;
+      padding: 10px 12px;
+      outline: none;
+      resize: vertical;
+      line-height: 1.6;
+      min-height: 80px;
+      transition: border-color 0.15s;
+    }
+    textarea:focus { border-color: var(--accent); }
+    textarea::placeholder { color: var(--text3); }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: filter 0.15s;
+      text-decoration: none;
+    }
+    .btn-submit:hover { filter: brightness(1.12); }
+    .btn-skip {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text2);
+      font-family: var(--sans);
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn-skip:hover { border-color: var(--text2); color: var(--text); }
+    .note {
+      font-size: 10.5px;
+      color: var(--text3);
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+    .thank-you {
+      text-align: center;
+      padding: 24px 0;
+      display: none;
+    }
+    .thank-you .big-icon { font-size: 36px; margin-bottom: 10px; }
+    .thank-you h2 { font-size: 17px; margin-bottom: 8px; }
+    .thank-you p { font-size: 12px; color: var(--text2); line-height: 1.6; }
+    .reinstall-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--accent);
+      font-size: 12px;
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent);
+    }
+    .reinstall-link:hover { opacity: 0.8; }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <div class="logo">
+    <svg width="24" height="24" viewBox="0 0 20 20" fill="none">
+      <rect x="2" y="2" width="7" height="7" rx="1" fill="#00B4D8"/>
+      <rect x="11" y="2" width="7" height="7" rx="1" fill="#0077B6" opacity="0.8"/>
+      <rect x="2" y="11" width="7" height="7" rx="1" fill="#0077B6" opacity="0.8"/>
+      <rect x="11" y="11" width="7" height="7" rx="1" fill="#00B4D8"/>
+    </svg>
+    <div>
+      <div class="logo-title">D365 Field Editor</div>
+      <div class="logo-sub">Chrome Extension</div>
+    </div>
+  </div>
+
+  <!-- Main form -->
+  <div id="formSection">
+    <h1>Sorry to see you go 👋</h1>
+    <p class="subtitle">Your feedback helps make D365 Field Editor better for everyone. It only takes 30 seconds — completely optional.</p>
+
+    <div class="section-label">Why did you uninstall?</div>
+    <div class="reason-grid">
+      <button class="reason-btn" data-reason="not-working">🔧 Wasn't working correctly</button>
+      <button class="reason-btn" data-reason="missing-feature">🧩 Missing a feature I need</button>
+      <button class="reason-btn" data-reason="too-complex">📋 Too complex to use</button>
+      <button class="reason-btn" data-reason="performance">⚡ Performance issues</button>
+      <button class="reason-btn" data-reason="security">🔒 Privacy / security concerns</button>
+      <button class="reason-btn" data-reason="temporary">🔄 Just uninstalling temporarily</button>
+      <button class="reason-btn" data-reason="alternative">🔀 Found a better alternative</button>
+      <button class="reason-btn" data-reason="other">💬 Other reason</button>
+    </div>
+
+    <div class="textarea-label">Anything else you'd like to share? <span style="color:var(--text3)">(optional)</span></div>
+    <textarea id="feedbackMsg" placeholder="Tell us what wasn't working, what feature you'd need, or any other thoughts…"></textarea>
+
+    <div class="actions">
+      <button class="btn-submit" id="btnOpenIssue">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/>
+        </svg>
+        Submit Feedback
+      </button>
+      <a href="#" class="btn-skip" id="btnSkip">Skip</a>
+    </div>
+
+    <p class="note">Submitting opens a GitHub Issue (requires a GitHub account). Your message is submitted on the public <a href="https://github.com/karthikChakravartula/D365_Field_Editor" target="_blank" style="color:var(--accent)">D365_Field_Editor</a> repo.</p>
+  </div>
+
+  <!-- Thank you state -->
+  <div class="thank-you" id="thankYou">
+    <div class="big-icon">🙏</div>
+    <h2>Thank you for your feedback!</h2>
+    <p>Your input has been sent to GitHub and will help improve D365 Field Editor.<br/>We hope to see you again soon.</p>
+    <a href="https://chromewebstore.google.com/detail/d365-field-editor/mdaalaeelapjdhefiedbmdonciiafbfp" target="_blank" class="reinstall-link">Reinstall the extension →</a>
+  </div>
+
+</div>
+
+<script>
+  let selectedReason = "";
+
+  document.querySelectorAll(".reason-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".reason-btn").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedReason = btn.dataset.reason;
+    });
+  });
+
+  document.getElementById("btnOpenIssue").addEventListener("click", () => {
+    const msg = document.getElementById("feedbackMsg").value.trim();
+    const reasonLabels = {
+      "not-working": "🔧 Wasn't working correctly",
+      "missing-feature": "🧩 Missing a feature",
+      "too-complex": "📋 Too complex to use",
+      "performance": "⚡ Performance issues",
+      "security": "🔒 Privacy / security concerns",
+      "temporary": "🔄 Uninstalling temporarily",
+      "alternative": "🔀 Found a better alternative",
+      "other": "💬 Other reason",
+    };
+    const reasonLabel = reasonLabels[selectedReason] || "No reason selected";
+    const title = encodeURIComponent(`🗑️ Uninstall Feedback: ${reasonLabel}`);
+    const body = encodeURIComponent(
+      `## Uninstall Feedback\n\n**Reason:** ${reasonLabel}\n\n**Additional comments:**\n${msg || "_(none)_"}\n\n---\n*Submitted from the D365 Field Editor uninstall page*`
+    );
+    const url = `https://github.com/karthikChakravartula/D365_Field_Editor/issues/new?title=${title}&body=${body}&labels=uninstall-feedback`;
+    window.open(url, "_blank");
+    // Show thank you
+    document.getElementById("formSection").style.display = "none";
+    document.getElementById("thankYou").style.display = "block";
+  });
+
+  document.getElementById("btnSkip").addEventListener("click", (e) => {
+    e.preventDefault();
+    document.getElementById("formSection").style.display = "none";
+    document.getElementById("thankYou").style.display = "block";
+  });
+</script>
+</body>
+</html>
